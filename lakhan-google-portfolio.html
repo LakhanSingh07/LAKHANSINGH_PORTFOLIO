@@ -1,0 +1,3699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakhan Singh — Product & UI/UX Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #fafafa;
+            --gray: #6b6b6b;
+            --accent: #00ff88;
+            --accent-2: #ff3366;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: none;
+        }
+
+        .mouse-light {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .cursor.hover {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10003;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.3);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(-100%);
+            animation: slideDown 0.8s ease 0.5s forwards;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero with Integrated Scroll Sequence */
+        .hero {
+            height: 500vh;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero-sticky-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Interactive Mouse Glow - Subtle and Premium */
+        .interactive-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.12) 0%, rgba(0, 255, 136, 0.06) 30%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            mix-blend-mode: screen;
+            filter: blur(80px);
+            z-index: 2;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Hero Canvas Background */
+        .hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            z-index: 1;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* Minimal Vignette - Frames stay crystal clear */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at center,
+                transparent 0%,
+                transparent 80%,
+                rgba(10, 10, 10, 0.15) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Hero Content Container */
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Individual Text Layers - NO GLASSMORPHISM */
+        .hero-text-layer {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: auto;
+            will-change: transform;
+        }
+
+        .hero-text-layer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Layer Positioning */
+        .layer-intro {
+            top: 50%;
+            left: 100px;
+            transform: translateY(-50%) translateX(0);
+            max-width: 700px;
+        }
+
+        .layer-intro.visible {
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .layer-about {
+            top: 50%;
+            right: 100px;
+            transform: translateY(-50%) translateX(0);
+            max-width: 600px;
+            text-align: right;
+        }
+
+        .layer-about.visible {
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .layer-cta {
+            top: auto;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            transform: translateY(0);
+            text-align: center;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .layer-cta.visible {
+            transform: translateY(0);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0;
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--accent));
+            margin: 0 auto 10px;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.2); }
+        }
+
+        .scroll-text {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Text Layer Typography */
+        .layer-label {
+            font-size: 17px;
+            font-weight: 900;
+            color: #00ffaa;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            filter: brightness(1.2);
+            text-shadow:
+                0 0 30px rgba(0, 255, 136, 0.8),
+                0 0 50px rgba(0, 255, 136, 0.5),
+                0 2px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .layer-label::before {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #00ffaa);
+            box-shadow:
+                0 0 20px var(--accent),
+                0 0 40px rgba(0, 255, 136, 0.6),
+                0 0 60px rgba(0, 255, 136, 0.3);
+        }
+
+        .layer-intro .layer-label::before {
+            order: 0;
+        }
+
+        .layer-about .layer-label::before {
+            order: 1;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(70px, 10vw, 160px);
+            line-height: 0.9;
+            letter-spacing: -0.01em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #ffffff;
+            opacity: 1;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(
+                135deg,
+                #00ffdd 0%,
+                #00ffaa 50%,
+                #00ffcc 100%
+            );
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            opacity: 1;
+            position: relative;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            line-height: 1.5;
+            color: #ffffff;
+            font-weight: 500;
+            margin-bottom: 0;
+            text-shadow:
+                0 0 20px rgba(255, 255, 255, 0.2),
+                0 2px 20px rgba(0, 0, 0, 0.9),
+                0 4px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-subtitle strong {
+            color: #ffffff;
+            font-weight: 800;
+            text-shadow:
+                0 0 25px rgba(255, 255, 255, 0.3),
+                0 2px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-stats-mini {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-mini {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .stat-mini-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 56px;
+            color: #ffffff;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .stat-mini-label {
+            font-size: 14px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow:
+                0 0 15px rgba(255, 255, 255, 0.2),
+                0 2px 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 22px 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--black);
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.5),
+                        0 0 60px rgba(0, 255, 136, 0.3);
+            background: #00cc6f;
+        }
+
+        .btn-primary::after {
+            content: '→';
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(5px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Loader */
+        .hero-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+        }
+
+        .hero-loader.hidden {
+            opacity: 0;
+        }
+
+        .loader-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 6px;
+            color: var(--accent);
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+        }
+
+        .loader-bar {
+            width: 300px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto 12px;
+        }
+
+        .loader-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            border-radius: 2px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .loader-percent {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 3px;
+        }
+
+        /* Infinite Logo Carousel */
+        .brands-section {
+            padding: 120px 0;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(180deg,
+                rgba(0, 255, 136, 0.03) 0%,
+                rgba(0, 255, 136, 0.06) 50%,
+                rgba(0, 255, 136, 0.03) 100%);
+        }
+
+        .brands-title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 60px;
+            opacity: 1;
+            position: relative;
+        }
+
+        .brands-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: 20px auto 0;
+            opacity: 0.5;
+        }
+
+        .brands-track {
+            display: flex;
+            gap: 80px;
+            animation: scroll 30s linear infinite;
+            width: max-content;
+            align-items: center;
+        }
+
+        .brands-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .brand-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.35);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+            padding: 20px 35px;
+            border: 1px solid transparent;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .brand-logo:hover {
+            color: var(--accent);
+            transform: scale(1.05) translateY(-5px);
+            border-color: rgba(0, 255, 136, 0.3);
+            background: rgba(0, 255, 136, 0.05);
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Section Separator */
+        .section-separator {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(0, 255, 136, 0.15) 20%,
+                rgba(0, 255, 136, 0.4) 50%,
+                rgba(0, 255, 136, 0.15) 80%,
+                transparent 100%);
+            position: relative;
+        }
+
+        .section-separator::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* Experience Section - Advanced Progressive Animation */
+        .experience-section {
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg,
+                rgba(10, 10, 10, 0) 0%,
+                rgba(0, 255, 136, 0.02) 50%,
+                rgba(10, 10, 10, 0) 100%);
+        }
+
+        .experience-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .experience-header {
+            margin-bottom: 80px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(60px);
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        .experience-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 120px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.6) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Timeline Container */
+        .timeline {
+            position: relative;
+            padding-left: 200px;
+        }
+
+        /* Animated Timeline Line */
+        .timeline-line {
+            position: absolute;
+            left: 80px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                var(--accent) 20%,
+                var(--accent) 80%,
+                transparent 100%);
+            transform: scaleY(0);
+            transform-origin: top;
+            animation: growLine 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.8s;
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        .timeline-line::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        /* Experience Items */
+        .experience-item {
+            position: relative;
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .experience-item.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -120px;
+            top: 30px;
+            width: 24px;
+            height: 24px;
+            background: var(--black);
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 8px rgba(0, 255, 136, 0.1),
+                0 0 40px rgba(0, 255, 136, 0.4);
+            transform: scale(0);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition-delay: 0.3s;
+        }
+
+        .experience-item.in-view::before {
+            transform: scale(1);
+        }
+
+        /* Year Badge */
+        .experience-year {
+            margin-bottom: 15px;
+        }
+
+        .year-badge {
+            display: inline-block;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--accent);
+            padding: 8px 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: 0.4s;
+        }
+
+        .experience-item.in-view .year-badge {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Experience Content */
+        .experience-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--accent) 50%,
+                transparent 100%);
+            transform: scaleX(0);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: 0.6s;
+        }
+
+        .experience-item.in-view .experience-content::before {
+            transform: scaleX(1);
+        }
+
+        .experience-content:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 255, 136, 0.3);
+            transform: translateY(-10px);
+            box-shadow:
+                0 30px 80px rgba(0, 255, 136, 0.15),
+                0 0 0 1px rgba(0, 255, 136, 0.1);
+        }
+
+        .company-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--white);
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: 0.5s;
+        }
+
+        .experience-item.in-view .company-name {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .company-location {
+            font-size: 18px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: 0.6s;
+        }
+
+        .experience-item.in-view .company-location {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .experience-description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 30px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: 0.7s;
+        }
+
+        .experience-item.in-view .experience-description {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Tags */
+        .experience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .experience-tags .tag {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 10px 22px;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px) scale(0.9);
+            opacity: 0;
+            text-transform: uppercase;
+        }
+
+        .experience-item.in-view .tag {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .experience-item.in-view .tag.tag-active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0, 255, 136, 0.08);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+        }
+
+        .experience-item.in-view .tag:nth-child(1) { transition-delay: 0.8s; }
+        .experience-item.in-view .tag:nth-child(2) { transition-delay: 1.0s; }
+        .experience-item.in-view .tag:nth-child(3) { transition-delay: 1.2s; }
+        .experience-item.in-view .tag:nth-child(4) { transition-delay: 1.4s; }
+
+        .experience-tags .tag:hover {
+            background: var(--accent);
+            color: var(--black);
+            border-color: var(--accent);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes growLine {
+            from {
+                transform: scaleY(0);
+            }
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        /* Stats */
+        .stats-section {
+            padding: 150px 60px;
+            position: relative;
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 80px;
+        }
+
+        .stat-item {
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stat-item:hover {
+            transform: scale(1.1);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 100px;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Projects */
+        .section {
+            padding: 100px 60px;
+            position: relative;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 120px;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .section-tag.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 10vw, 160px);
+            line-height: 0.85;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.1s;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-description {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .section-description.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .projects-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 100px;
+        }
+
+        .project-card {
+            position: relative;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.02);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 700px;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 180px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(255, 51, 102, 0.2));
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-overlay-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .project-info {
+            padding: 50px 0;
+        }
+
+        .project-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-tags .tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 8px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .project-tags .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .project-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            line-height: 0.9;
+        }
+
+        .project-description {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            max-width: 900px;
+            margin-bottom: 40px;
+        }
+
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .metric {
+            padding: 30px;
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .metric-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 56px;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 20px 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            transition: all 0.4s ease;
+        }
+
+        .project-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateX(10px);
+        }
+
+        .project-link::after {
+            content: '→';
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .project-link:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Services */
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 60px 40px;
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.9);
+            cursor: pointer;
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 255, 136, 0.2);
+        }
+
+        .service-icon {
+            font-size: 56px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .service-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .service-description {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.7;
+        }
+
+        /* Resume Section */
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .resume-viewer {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 80px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .resume-viewer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .resume-header {
+            text-align: center;
+            padding-bottom: 40px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .resume-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .resume-title-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .resume-contact-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .resume-contact-bar span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resume-section {
+            margin-bottom: 50px;
+        }
+
+        .resume-section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .resume-text {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .resume-job {
+            margin-bottom: 35px;
+            padding: 30px;
+            background: rgba(0, 255, 136, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .resume-job:hover {
+            background: rgba(0, 255, 136, 0.05);
+            border-color: rgba(0, 255, 136, 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .job-company {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .job-date {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .job-achievements {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-achievements li {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .job-achievements li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .skills-categories {
+            display: grid;
+            gap: 20px;
+        }
+
+        .skill-category {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+        }
+
+        .skill-category strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .resume-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .resume-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            justify-content: center;
+        }
+
+        .resume-btn span {
+            font-size: 20px;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 200px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 12vw, 180px);
+            line-height: 0.85;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-item {
+            padding: 50px 40px;
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            transition: all 0.4s ease;
+        }
+
+        .info-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.2);
+        }
+
+        .info-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .info-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .info-value a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-value a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-link {
+            width: 80px;
+            height: 80px;
+            background: #0f0f0f;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--black);
+            transform: translateY(-10px) rotate(360deg);
+            box-shadow: 0 20px 50px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 40px;
+            right: 60px;
+            width: 60px;
+            height: 60px;
+            background: #0f0f0f;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 2001;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--black);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 150px 60px 100px;
+        }
+
+        .case-hero {
+            margin-bottom: 120px;
+            text-align: center;
+        }
+
+        .case-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .case-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 12vw, 200px);
+            line-height: 0.85;
+            margin-bottom: 50px;
+        }
+
+        .case-intro {
+            font-size: 28px;
+            color: var(--gray);
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            line-height: 1.6;
+        }
+
+        .case-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .meta-box {
+            padding: 40px;
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .meta-box:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .meta-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: var(--white);
+        }
+
+        .case-section {
+            margin-bottom: 120px;
+        }
+
+        .case-section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            margin-bottom: 40px;
+        }
+
+        .case-text {
+            font-size: 20px;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .impact-section {
+            padding: 100px 80px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-radius: 40px;
+            margin: 100px 0;
+        }
+
+        .impact-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 100px;
+            color: var(--black);
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+        }
+
+        .impact-item {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .impact-item:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .impact-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            color: var(--black);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .impact-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid,
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .case-meta,
+            .impact-grid,
+            .contact-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .layer-intro,
+            .layer-about {
+                left: 40px;
+                right: 40px;
+                max-width: none;
+                text-align: left;
+            }
+
+            .layer-about {
+                top: auto;
+                bottom: 200px;
+            }
+
+            .layer-label::before {
+                order: 0 !important;
+            }
+        }
+
+        /* Hamburger Button - Hidden on desktop */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 10002;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--white);
+            margin: 6px 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+            background: var(--accent);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+            background: var(--accent);
+        }
+
+        /* Mobile Fullscreen Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.97);
+            backdrop-filter: blur(30px);
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+            text-align: center;
+            padding: 0;
+        }
+
+        .mobile-menu-links li {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active .mobile-menu-links li {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.active .mobile-menu-links li:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-menu.active .mobile-menu-links li:nth-child(2) { transition-delay: 0.18s; }
+        .mobile-menu.active .mobile-menu-links li:nth-child(3) { transition-delay: 0.26s; }
+        .mobile-menu.active .mobile-menu-links li:nth-child(4) { transition-delay: 0.34s; }
+        .mobile-menu.active .mobile-menu-links li:nth-child(5) { transition-delay: 0.42s; }
+
+        .mobile-menu-links a {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 4px;
+            display: block;
+            padding: 15px 0;
+            transition: color 0.3s ease, letter-spacing 0.3s ease;
+        }
+
+        .mobile-menu-links a:hover {
+            color: var(--accent);
+            letter-spacing: 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .cursor, .cursor-dot, .cursor-trail, .mouse-light {
+                display: none;
+            }
+
+            nav {
+                padding: 20px;
+            }
+
+            .hero, .section, .stats-section, .contact-section {
+                padding: 80px 20px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .stats-grid,
+            .services-grid,
+            .case-meta,
+            .impact-grid,
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .project-image {
+                height: 400px;
+            }
+
+            .modal-content {
+                padding: 100px 20px 60px;
+            }
+
+            .layer-intro,
+            .layer-about,
+            .layer-cta {
+                left: 25px !important;
+                right: 25px !important;
+                max-width: none !important;
+                text-align: left !important;
+            }
+
+            .layer-intro {
+                top: 25% !important;
+                transform: translateY(0) !important;
+            }
+
+            .layer-intro.visible {
+                transform: translateY(0) !important;
+            }
+
+            .layer-about {
+                top: 30% !important;
+                bottom: auto !important;
+                right: 25px !important;
+                text-align: left !important;
+                transform: translateY(0) !important;
+            }
+
+            .layer-about.visible {
+                transform: translateY(0) !important;
+            }
+
+            .layer-cta {
+                top: auto !important;
+                bottom: 80px !important;
+                left: 0 !important;
+                right: 0 !important;
+                transform: translateY(0) !important;
+                text-align: center !important;
+                justify-content: center !important;
+            }
+
+            .layer-cta.visible {
+                transform: translateY(0) !important;
+            }
+
+            .hero-title {
+                font-size: 52px !important;
+                margin-bottom: 20px;
+            }
+
+            .hero-subtitle {
+                font-size: 17px !important;
+                line-height: 1.5;
+            }
+
+            .hero-stats-mini {
+                gap: 25px !important;
+                margin-bottom: 25px;
+            }
+
+            .stat-mini {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .stat-mini-number {
+                font-size: 44px !important;
+            }
+
+            .stat-mini-label {
+                font-size: 12px !important;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 20px 40px;
+                font-size: 12px;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+
+            .brand-logo {
+                font-size: 48px !important;
+            }
+
+            .brands-track {
+                gap: 80px;
+            }
+
+            /* Experience Section Mobile */
+            .experience-section {
+                padding: 100px 30px;
+            }
+
+            .experience-header {
+                margin-bottom: 80px;
+            }
+
+            .experience-title {
+                font-size: 56px !important;
+                letter-spacing: 4px;
+            }
+
+            .timeline {
+                padding-left: 0;
+            }
+
+            .timeline-line {
+                left: 15px;
+            }
+
+            .experience-item {
+                padding-left: 60px;
+                margin-bottom: 100px;
+            }
+
+            .experience-item::before {
+                left: 3px;
+                width: 20px;
+                height: 20px;
+            }
+
+            .year-badge {
+                font-size: 20px !important;
+                padding: 6px 15px;
+                letter-spacing: 2px;
+            }
+
+            .experience-content {
+                padding: 30px 25px;
+                border-radius: 15px;
+            }
+
+            .company-name {
+                font-size: 32px !important;
+                letter-spacing: 2px;
+                margin-bottom: 8px;
+            }
+
+            .company-location {
+                font-size: 15px !important;
+                margin-bottom: 20px;
+            }
+
+            .experience-description {
+                font-size: 15px !important;
+                line-height: 1.7;
+                margin-bottom: 25px;
+            }
+
+            .experience-tags {
+                gap: 8px;
+            }
+
+            .tag {
+                font-size: 12px !important;
+                padding: 8px 15px;
+            }
+
+            /* Disable parallax on mobile */
+            .experience-content {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mouse Light Effect -->
+    <div class="mouse-light" id="mouseLight"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Awwwards-Level Enhancements -->
+    <div class="grain-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="section-transition" id="sectionTransition"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#hero" class="logo" style="text-decoration:none;">LAKHAN<span>.</span></a>
+        <ul class="nav-menu">
+            <li><a href="#experience">EXPERIENCE</a></li>
+            <li><a href="#work">PROJECTS</a></li>
+            <li><a href="#services">SERVICES</a></li>
+            <li><a href="#resume">RESUME</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Fullscreen Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-menu-links">
+            <li><a href="#experience">EXPERIENCE</a></li>
+            <li><a href="#work">PROJECTS</a></li>
+            <li><a href="#services">SERVICES</a></li>
+            <li><a href="#resume">RESUME</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero with Integrated Scroll Sequence -->
+    <section class="hero" id="hero">
+        <div class="hero-sticky-container">
+            <!-- Canvas Background -->
+            <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+            <!-- Interactive Glow Following Mouse -->
+            <div class="interactive-glow" id="interactiveGlow"></div>
+
+            <!-- Cinematic Overlay -->
+            <div class="hero-overlay"></div>
+
+
+            <!-- Loading Screen -->
+            <div class="hero-loader" id="heroLoader">
+                <div class="loader-text">LOADING EXPERIENCE</div>
+                <div class="loader-bar">
+                    <div class="loader-progress" id="loaderProgress"></div>
+                </div>
+                <div class="loader-percent" id="loaderPercent">0%</div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" id="scrollIndicator">
+                <div class="scroll-line"></div>
+                <div class="scroll-text">SCROLL</div>
+            </div>
+
+            <!-- Hero Content Layers -->
+            <div class="hero-content">
+                <!-- Layer 1: Introduction (appears 20-40%) -->
+                <div class="hero-text-layer layer-intro" id="layerIntro">
+                    <div class="layer-label">PRODUCT & UI/UX DESIGNER</div>
+                    <h1 class="hero-title">
+                        LAKHAN<br>
+                        <span class="highlight">SINGH</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Crafting <strong>enterprise experiences</strong> that scale<br>
+                        for Fortune 500 companies worldwide
+                    </p>
+                </div>
+
+                <!-- Layer 2: About (appears 45-65%) -->
+                <div class="hero-text-layer layer-about" id="layerAbout">
+                    <div class="layer-label">EXPERIENCE</div>
+                    <div class="hero-stats-mini">
+                        <div class="stat-mini">
+                            <div class="stat-mini-number">5.5+</div>
+                            <div class="stat-mini-label">Years</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-mini-number">50K+</div>
+                            <div class="stat-mini-label">Users</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-mini-number">35%</div>
+                            <div class="stat-mini-label">Efficiency</div>
+                        </div>
+                    </div>
+                    <p class="hero-subtitle" style="margin-top: 20px;">
+                        Designed platforms for <strong>Deloitte</strong>, <strong>EY</strong>,<br>
+                        and global organizations
+                    </p>
+                </div>
+
+                <!-- Layer 3: CTA (centered at chin level) -->
+                <div class="hero-text-layer layer-cta" id="layerCta">
+                    <div class="hero-cta">
+                        <a href="#work" class="btn btn-primary">VIEW PROJECTS</a>
+                        <a href="#contact" class="btn btn-secondary">GET IN TOUCH</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Moving Brands -->
+    <section class="brands-section">
+        <div class="brands-title">TRUSTED BY LEADING ORGANIZATIONS</div>
+        <div class="brands-track">
+            <div class="brand-logo">DELOITTE</div>
+            <div class="brand-logo">EY</div>
+            <div class="brand-logo">GRINGO</div>
+            <div class="brand-logo">MINISTRY OF EDUCATION</div>
+            <div class="brand-logo">NCERT</div>
+            <div class="brand-logo">DIGITAL SANSAD</div>
+            <div class="brand-logo">NIC</div>
+            <div class="brand-logo">NATIONAL ID ETHIOPIA</div>
+            <div class="brand-logo">GOOGLE</div>
+            <div class="brand-logo">MICROSOFT</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="brand-logo">DELOITTE</div>
+            <div class="brand-logo">EY</div>
+            <div class="brand-logo">GRINGO</div>
+            <div class="brand-logo">MINISTRY OF EDUCATION</div>
+            <div class="brand-logo">NCERT</div>
+            <div class="brand-logo">DIGITAL SANSAD</div>
+            <div class="brand-logo">NIC</div>
+            <div class="brand-logo">NATIONAL ID ETHIOPIA</div>
+            <div class="brand-logo">GOOGLE</div>
+            <div class="brand-logo">MICROSOFT</div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="section-separator"></div>
+
+    <!-- Experience Section with Progressive Animation -->
+    <section class="experience-section" id="experience">
+        <div class="experience-container">
+            <div class="experience-header">
+                <div class="section-tag">PROFESSIONAL EXPERIENCE</div>
+                <h2 class="experience-title">EXPERIENCE</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line" id="timelineLine"></div>
+
+                <div class="experience-item" data-index="0">
+                    <div class="experience-year">
+                        <span class="year-badge">MAY 2024 — PRESENT</span>
+                    </div>
+                    <div class="experience-content">
+                        <div class="company-name">UI/UX DESIGNER</div>
+                        <div class="company-location">Deloitte</div>
+                        <p class="experience-description">
+                            Designed enterprise SaaS dashboard interfaces used by 50K+ internal users, improving task completion by 24%. Built reusable component libraries and design system documentation in Figma, reducing handoff time by 35%. Conducted usability testing and partnered with product & engineering teams to improve core workflows. Ensured accessibility compliance (WCAG 2.1 AA) across critical user journeys.
+                        </p>
+                        <div class="experience-tags">
+                            <span class="tag">Enterprise SaaS</span>
+                            <span class="tag">Design Systems</span>
+                            <span class="tag">Usability Testing</span>
+                            <span class="tag">WCAG 2.1 AA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item" data-index="1">
+                    <div class="experience-year">
+                        <span class="year-badge">AUG 2022 — MAY 2024</span>
+                    </div>
+                    <div class="experience-content">
+                        <div class="company-name">UI/UX DESIGNER</div>
+                        <div class="company-location">EY India</div>
+                        <p class="experience-description">
+                            Designed end-to-end UX for enterprise consulting platforms delivered to Fortune 500 clients. Created wireframes, high-fidelity UI screens, and interaction flows in Figma. Established UI kits and documentation, reducing rework by 25%. Collaborated with cross-functional teams to deliver scalable, user-centered solutions.
+                        </p>
+                        <div class="experience-tags">
+                            <span class="tag">Fortune 500</span>
+                            <span class="tag">Wireframing</span>
+                            <span class="tag">UI Kits</span>
+                            <span class="tag">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item" data-index="2">
+                    <div class="experience-year">
+                        <span class="year-badge">SEP 2020 — AUG 2022</span>
+                    </div>
+                    <div class="experience-content">
+                        <div class="company-name">UI/UX DESIGNER</div>
+                        <div class="company-location">Gringo Entertainments</div>
+                        <p class="experience-description">
+                            Designed UI for OTT and media platforms serving 200K+ monthly active users. Led onboarding redesign reducing drop-off by 32% and increasing first-week retention by 19%. Owned UI components and ensured visual consistency across platforms.
+                        </p>
+                        <div class="experience-tags">
+                            <span class="tag">OTT Platform</span>
+                            <span class="tag">Onboarding UX</span>
+                            <span class="tag">UI Components</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="section-separator"></div>
+
+    <!-- Projects -->
+    <section id="work" class="section">
+        <div class="section-header">
+            <div class="section-tag">RECENT WORK</div>
+            <h2 class="section-title">PROJECTS</h2>
+            <p class="section-description">
+                A CURATED COLLECTION OF ENTERPRISE SOLUTIONS AND TRANSFORMATIVE DIGITAL EXPERIENCES
+            </p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-image" onclick="openModal('deloitte')">
+                    <span style="opacity: 0.2;">📊</span>
+                    <div class="project-overlay">
+                        <div class="project-overlay-text">VIEW CASE STUDY</div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-number">PROJECT 01</div>
+                    <div class="project-tags">
+                        <span class="tag">DELOITTE</span>
+                        <span class="tag">ENTERPRISE SAAS</span>
+                        <span class="tag">2024</span>
+                    </div>
+                    <h3 class="project-title">ENTERPRISE INTELLIGENCE</h3>
+                    <p class="project-description">
+                        Redesigned mission-critical enterprise dashboard serving 50,000+ internal users across global operations. Led comprehensive UX research and created scalable design systems optimizing complex data workflows.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">24%</div>
+                            <div class="metric-label">FASTER TASKS</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">35%</div>
+                            <div class="metric-label">LESS HANDOFF</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">50K+</div>
+                            <div class="metric-label">USERS</div>
+                        </div>
+                    </div>
+                    <a href="#" onclick="openModal('deloitte'); return false;" class="project-link">VIEW CASE STUDY</a>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-image" onclick="openModal('ey')">
+                    <span style="opacity: 0.2;">💼</span>
+                    <div class="project-overlay">
+                        <div class="project-overlay-text">VIEW CASE STUDY</div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-number">PROJECT 02</div>
+                    <div class="project-tags">
+                        <span class="tag">EY</span>
+                        <span class="tag">FORTUNE 500</span>
+                        <span class="tag">2023</span>
+                    </div>
+                    <h3 class="project-title">CONSULTING PLATFORM</h3>
+                    <p class="project-description">
+                        End-to-end UX for enterprise consulting platform deployed to Fortune 500 clients. Created comprehensive component libraries and established design patterns reducing development cycles by 3x.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">25%</div>
+                            <div class="metric-label">LESS REWORK</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3X</div>
+                            <div class="metric-label">FASTER</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">F500</div>
+                            <div class="metric-label">SCALE</div>
+                        </div>
+                    </div>
+                    <a href="#" onclick="openModal('ey'); return false;" class="project-link">VIEW CASE STUDY</a>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+                <div class="project-image" onclick="openModal('ott')">
+                    <span style="opacity: 0.2;">🎬</span>
+                    <div class="project-overlay">
+                        <div class="project-overlay-text">VIEW CASE STUDY</div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-number">PROJECT 03</div>
+                    <div class="project-tags">
+                        <span class="tag">GRINGO</span>
+                        <span class="tag">B2C PLATFORM</span>
+                        <span class="tag">2021</span>
+                    </div>
+                    <h3 class="project-title">OTT STREAMING</h3>
+                    <p class="project-description">
+                        Complete redesign of streaming platform serving 200K+ monthly users. Reimagined onboarding flows and content discovery patterns that dramatically improved retention and reduced friction.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">32%</div>
+                            <div class="metric-label">LESS DROP-OFF</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">19%</div>
+                            <div class="metric-label">RETENTION</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">200K+</div>
+                            <div class="metric-label">USERS</div>
+                        </div>
+                    </div>
+                    <a href="#" onclick="openModal('ott'); return false;" class="project-link">VIEW CASE STUDY</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="section-separator"></div>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="section-header">
+            <div class="section-tag">CORE SKILLS</div>
+            <h2 class="section-title">SERVICES</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3 class="service-title">UI/UX DESIGN</h3>
+                <p class="service-description">
+                    Enterprise dashboards, SaaS platforms, and mobile apps designed with user-centered principles and scalable systems.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3 class="service-title">UX RESEARCH</h3>
+                <p class="service-description">
+                    User interviews, usability testing, analytics analysis, and journey mapping to uncover insights.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📐</div>
+                <h3 class="service-title">DESIGN SYSTEMS</h3>
+                <p class="service-description">
+                    Component libraries, design tokens, and documentation that reduce development time.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3 class="service-title">PROTOTYPING</h3>
+                <p class="service-description">
+                    High-fidelity interactive prototypes in Figma for stakeholder alignment and user testing.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">♿</div>
+                <h3 class="service-title">ACCESSIBILITY</h3>
+                <p class="service-description">
+                    WCAG 2.1 AA compliance ensuring inclusive experiences for all users.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3 class="service-title">DATA VISUALIZATION</h3>
+                <p class="service-description">
+                    Complex data made clear through thoughtful visual design and interactive charts.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="section-separator"></div>
+
+    <!-- Resume -->
+    <section id="resume" class="section">
+        <div class="section-header">
+            <div class="section-tag">MY BACKGROUND</div>
+            <h2 class="section-title">RESUME</h2>
+            <p class="section-description">
+                DOWNLOAD OR VIEW A COPY OF MY DETAILED EXPERIENCE AND QUALIFICATIONS
+            </p>
+        </div>
+
+        <div class="resume-container">
+            <div class="resume-viewer">
+                <div class="resume-header">
+                    <h3 class="resume-name">LAKHAN SINGH</h3>
+                    <p class="resume-title-text">PRODUCT & UI/UX DESIGNER</p>
+                    <div class="resume-contact-bar">
+                        <span>📍 Gurugram, India</span>
+                        <span>📧 lakhan31997@gmail.com</span>
+                        <span>📱 +91 7827506856</span>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h4 class="resume-section-title">PROFESSIONAL SUMMARY</h4>
+                    <p class="resume-text">
+                        Product & UI/UX Designer with 5.5+ years of experience designing enterprise platforms, SaaS products, and digital experiences for organizations including Deloitte and EY. Strong expertise in user-centered design, interaction design, and scalable design systems using Figma.
+                    </p>
+                </div>
+
+                <div class="resume-section">
+                    <h4 class="resume-section-title">PROFESSIONAL EXPERIENCE</h4>
+                    
+                    <div class="resume-job">
+                        <div class="job-header">
+                            <div>
+                                <h5 class="job-title">UI/UX Designer</h5>
+                                <p class="job-company">Deloitte</p>
+                            </div>
+                            <span class="job-date">May 2024 – Present</span>
+                        </div>
+                        <ul class="job-achievements">
+                            <li>Designed enterprise SaaS dashboard interfaces used by 50K+ internal users, improving task completion by 24%</li>
+                            <li>Built reusable component libraries and design system documentation in Figma, reducing handoff time by 35%</li>
+                            <li>Conducted usability testing and partnered with product & engineering teams to improve core workflows</li>
+                            <li>Ensured accessibility compliance (WCAG 2.1 AA) across critical user journeys</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-job">
+                        <div class="job-header">
+                            <div>
+                                <h5 class="job-title">UI/UX Designer</h5>
+                                <p class="job-company">EY India</p>
+                            </div>
+                            <span class="job-date">Aug 2022 – May 2024</span>
+                        </div>
+                        <ul class="job-achievements">
+                            <li>Designed end-to-end UX for enterprise consulting platforms delivered to Fortune 500 clients</li>
+                            <li>Created wireframes, high-fidelity UI screens, and interaction flows in Figma</li>
+                            <li>Established UI kits and documentation, reducing rework by 25%</li>
+                            <li>Collaborated with cross-functional teams to deliver scalable, user-centered solutions</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-job">
+                        <div class="job-header">
+                            <div>
+                                <h5 class="job-title">UI/UX Designer</h5>
+                                <p class="job-company">Gringo Entertainments</p>
+                            </div>
+                            <span class="job-date">Sep 2020 – Aug 2022</span>
+                        </div>
+                        <ul class="job-achievements">
+                            <li>Designed UI for OTT and media platforms serving 200K+ monthly active users</li>
+                            <li>Led onboarding redesign reducing drop-off by 32% and increasing first-week retention by 19%</li>
+                            <li>Owned UI components and ensured visual consistency across platforms</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h4 class="resume-section-title">CORE SKILLS</h4>
+                    <div class="skills-categories">
+                        <div class="skill-category">
+                            <strong>UX & Research:</strong> User research, Usability testing, User flows, Personas, Journey mapping, Accessibility
+                        </div>
+                        <div class="skill-category">
+                            <strong>UI & Interaction:</strong> Wireframing, Prototyping, Interaction design, Responsive & mobile-first design, Design systems
+                        </div>
+                        <div class="skill-category">
+                            <strong>Tools:</strong> Figma, Miro, Adobe Photoshop, Illustrator, After Effects, Premiere Pro
+                        </div>
+                        <div class="skill-category">
+                            <strong>Collaboration:</strong> Cross-functional collaboration, Stakeholder communication, Agile/Scrum
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h4 class="resume-section-title">EDUCATION</h4>
+                    <div class="resume-job">
+                        <div class="job-header">
+                            <div>
+                                <h5 class="job-title">B.Tech. Mechanical Engineering</h5>
+                                <p class="job-company">Invertis Institute of Management Studies, Bareilly</p>
+                            </div>
+                            <span class="job-date">2019</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-actions">
+                <button onclick="window.print()" class="btn btn-secondary resume-btn">
+                    <span>📄</span> PRINT RESUME
+                </button>
+                <a href="https://drive.google.com/uc?export=download&id=YOUR_GOOGLE_DRIVE_FILE_ID" class="btn btn-primary resume-btn" download>
+                    <span>⬇</span> DOWNLOAD PDF
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="section-separator"></div>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <h2 class="contact-title">LET'S WORK<br>TOGETHER</h2>
+        
+        <div class="contact-info">
+            <div class="info-item">
+                <div class="info-label">EMAIL</div>
+                <div class="info-value">
+                    <a href="mailto:lakhan31997@gmail.com">lakhan31997@gmail.com</a>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">PHONE</div>
+                <div class="info-value">+91 7827506856</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">LOCATION</div>
+                <div class="info-value">Gurugram, India</div>
+            </div>
+        </div>
+
+        <a href="mailto:lakhan31997@gmail.com" class="btn btn-primary">SEND MESSAGE</a>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/lakhan-singh-64a296103" class="social-link">in</a>
+            <a href="https://bento.me/lakhansingh" class="social-link">◉</a>
+            <a href="#" class="social-link">be</a>
+            <a href="#" class="social-link">db</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">© 2024 LAKHAN SINGH. CRAFTED WITH PRECISION.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        // Custom Cursor with Trail
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        const mouseLight = document.getElementById('mouseLight');
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let dotX = 0;
+        let dotY = 0;
+
+        // Cursor trail - smooth follow
+        const trails = [];
+        const trailPositions = [];
+        for (let i = 0; i < 6; i++) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            document.body.appendChild(trail);
+            trails.push(trail);
+            trailPositions.push({ x: 0, y: 0 });
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Mouse light effect
+            mouseLight.style.left = e.clientX + 'px';
+            mouseLight.style.top = e.clientY + 'px';
+            mouseLight.style.opacity = '1';
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            dotX += (mouseX - dotX) * 0.25;
+            dotY += (mouseY - dotY) * 0.25;
+
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            cursorDot.style.left = dotX + 'px';
+            cursorDot.style.top = dotY + 'px';
+
+            // Smooth trail - each follows the one before it
+            trails.forEach((trail, i) => {
+                const target = i === 0 ? { x: mouseX, y: mouseY } : trailPositions[i - 1];
+                const speed = 0.2 - (i * 0.025);
+                trailPositions[i].x += (target.x - trailPositions[i].x) * speed;
+                trailPositions[i].y += (target.y - trailPositions[i].y) * speed;
+                trail.style.left = trailPositions[i].x + 'px';
+                trail.style.top = trailPositions[i].y + 'px';
+                trail.style.opacity = (0.4 - (i * 0.06)).toString();
+                trail.style.transform = `translate(-50%, -50%) scale(${1 - i * 0.1})`;
+            });
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effects
+        const hoverElements = document.querySelectorAll('a, button, .project-image, .service-card');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '-50px' });
+
+        document.querySelectorAll('.stat-item, .project-card, .service-card, .section-tag, .section-title, .section-description').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Resume viewer reveal
+        const resumeViewer = document.querySelector('.resume-viewer');
+        if (resumeViewer) {
+            observer.observe(resumeViewer);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Case studies
+        const caseStudies = {
+            deloitte: `
+                <div class="case-hero">
+                    <div class="case-number">CASE STUDY 01</div>
+                    <h1 class="case-title">ENTERPRISE<br>INTELLIGENCE<br>DASHBOARD</h1>
+                    <p class="case-intro">
+                        TRANSFORMING HOW 50,000+ DELOITTE PROFESSIONALS ACCESS, ANALYZE, AND ACT ON CRITICAL BUSINESS INTELLIGENCE ACROSS GLOBAL OPERATIONS.
+                    </p>
+                    <div class="case-meta">
+                        <div class="meta-box">
+                            <div class="meta-label">CLIENT</div>
+                            <div class="meta-value">DELOITTE</div>
+                        </div>
+                        <div class="meta-box">
+                            <div class="meta-label">DURATION</div>
+                            <div class="meta-value">8 MONTHS</div>
+                        </div>
+                        <div class="meta-box">
+                            <div class="meta-label">ROLE</div>
+                            <div class="meta-value">LEAD UX</div>
+                        </div>
+                        <div class="meta-box">
+                            <div class="meta-label">YEAR</div>
+                            <div class="meta-value">2024</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-section">
+                    <h3 class="case-section-title">THE CHALLENGE</h3>
+                    <p class="case-text">
+                        Deloitte's enterprise dashboard served 50,000+ users globally, but research revealed critical pain points: executives struggled with real-time insights, operational teams faced inefficient workflows, and the platform lacked required accessibility standards.
+                    </p>
+                    <p class="case-text">
+                        The challenge extended beyond visual redesign—it required rethinking information architecture, streamlining complex data workflows, and creating a scalable design system serving diverse user groups from C-suite to frontline analysts.
+                    </p>
+                </div>
+                <div class="impact-section">
+                    <h3 class="impact-title">PROJECT IMPACT</h3>
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <div class="impact-value">24%</div>
+                            <div class="impact-label">TASK SPEED</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-value">92%</div>
+                            <div class="impact-label">SATISFACTION</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-value">35%</div>
+                            <div class="impact-label">DEV EFFICIENCY</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-value">WCAG AA</div>
+                            <div class="impact-label">COMPLIANCE</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-section">
+                    <h3 class="case-section-title">KEY LEARNINGS</h3>
+                    <p class="case-text">
+                        This project reinforced the importance of involving diverse stakeholders early. By conducting research across different user groups and time zones, we uncovered needs that would have been missed with a narrower approach.
+                    </p>
+                </div>
+            `,
+            ey: `
+                <div class="case-hero">
+                    <div class="case-number">CASE STUDY 02</div>
+                    <h1 class="case-title">STRATEGIC<br>CONSULTING<br>PLATFORM</h1>
+                    <p class="case-intro">ENTERPRISE PLATFORM EMPOWERING FORTUNE 500 CLIENTS WITH DATA-DRIVEN STRATEGIC DECISIONS.</p>
+                </div>
+            `,
+            ott: `
+                <div class="case-hero">
+                    <div class="case-number">CASE STUDY 03</div>
+                    <h1 class="case-title">OTT<br>STREAMING<br>EXPERIENCE</h1>
+                    <p class="case-intro">REIMAGINING CONTENT DISCOVERY FOR 200,000+ MONTHLY USERS.</p>
+                </div>
+            `
+        };
+
+        function openModal(id) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = caseStudies[id];
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Scroll scale effect on project images
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.project-card.visible').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                if (rect.top < windowHeight && rect.bottom > 0) {
+                    const scale = 0.95 + (Math.min((windowHeight - rect.top) / windowHeight, 1) * 0.05);
+                    const image = card.querySelector('.project-image');
+                    if (image) {
+                        image.style.transform = `scale(${scale})`;
+                    }
+                }
+            });
+        });
+
+        // ========================================
+        // HERO SCROLL-DRIVEN CANVAS ANIMATION
+        // ========================================
+
+        const canvas = document.getElementById('heroCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        const heroSection = document.getElementById('hero');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const layerIntro = document.getElementById('layerIntro');
+        const layerAbout = document.getElementById('layerAbout');
+        const layerCta = document.getElementById('layerCta');
+        const loader = document.getElementById('heroLoader');
+        const loaderProgress = document.getElementById('loaderProgress');
+        const loaderPercent = document.getElementById('loaderPercent');
+
+        // Configuration
+        const frameCount = 120; // frame_000 to frame_119 = 120 frames
+        const frameFolder = 'sequence/';
+        const images = [];
+        let imagesLoaded = 0;
+        let currentFrame = 0;
+        let targetFrame = 0;
+
+        // ========================================
+        // SMART INTERACTIVE EFFECTS - SUBTLE & PREMIUM
+        // ========================================
+        const interactiveGlow = document.getElementById('interactiveGlow');
+        let parallaxMouseX = 0;
+        let parallaxMouseY = 0;
+        let currentParallaxX = 0;
+        let currentParallaxY = 0;
+        let glowX = 0;
+        let glowY = 0;
+        const smoothness = 0.08;
+        const glowSmoothness = 0.15;
+
+        // Track mouse movement
+        let isMouseOverHero = false;
+
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', () => {
+                isMouseOverHero = true;
+                if (interactiveGlow) interactiveGlow.style.opacity = '1';
+            });
+
+            heroSection.addEventListener('mouseleave', () => {
+                isMouseOverHero = false;
+                if (interactiveGlow) interactiveGlow.style.opacity = '0';
+            });
+
+            heroSection.addEventListener('mousemove', (e) => {
+                const rect = heroSection.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // For glow position (actual mouse position)
+                glowX = x;
+                glowY = y;
+
+                // For parallax (normalized -1 to 1)
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                parallaxMouseX = (x - centerX) / centerX;
+                parallaxMouseY = (y - centerY) / centerY;
+            });
+        }
+
+        // Smooth interactive animation loop
+        function animateInteractiveEffects() {
+            // Smooth lerp for parallax
+            currentParallaxX += (parallaxMouseX - currentParallaxX) * smoothness;
+            currentParallaxY += (parallaxMouseY - currentParallaxY) * smoothness;
+
+            // Update interactive glow position
+            if (interactiveGlow && isMouseOverHero) {
+                interactiveGlow.style.left = glowX + 'px';
+                interactiveGlow.style.top = glowY + 'px';
+            }
+
+            // Subtle canvas shift (translate only, no rotation)
+            if (canvas) {
+                const shiftX = currentParallaxX * 8;
+                const shiftY = currentParallaxY * 8;
+                canvas.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(1.02)`;
+            }
+
+            // Magnetic effect on text layers - very subtle
+            if (layerIntro) {
+                const offsetX = currentParallaxX * 12;
+                const offsetY = currentParallaxY * 12;
+                const isVisible = layerIntro.classList.contains('visible');
+                const baseTransform = isVisible ? 'translateY(0)' : 'translateY(50px)';
+                layerIntro.style.transform = `${baseTransform} translate(${offsetX}px, ${offsetY}px)`;
+            }
+
+            if (layerAbout) {
+                const offsetX = currentParallaxX * 8;
+                const offsetY = currentParallaxY * 8;
+                const isVisible = layerAbout.classList.contains('visible');
+                const baseTransform = isVisible ? 'translateY(0)' : 'translateY(50px)';
+                layerAbout.style.transform = `${baseTransform} translate(${offsetX}px, ${offsetY}px)`;
+            }
+
+            if (layerCta) {
+                const offsetX = currentParallaxX * 6;
+                const offsetY = currentParallaxY * 6;
+                const isVisible = layerCta.classList.contains('visible');
+                const baseTransform = isVisible ? 'translateY(0)' : 'translateY(50px)';
+                layerCta.style.transform = `${baseTransform} translate(${offsetX}px, ${offsetY}px)`;
+            }
+
+            requestAnimationFrame(animateInteractiveEffects);
+        }
+
+        // Start interactive effects
+        animateInteractiveEffects();
+
+        // Canvas setup function with HIGH DPI support
+        function resizeCanvas() {
+            if (!canvas || !ctx) return;
+
+            // Get device pixel ratio for Retina/4K displays
+            const dpr = window.devicePixelRatio || 1;
+
+            // Set actual canvas size (accounting for device pixel ratio)
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+
+            // Reset transform before scaling (prevents compounding)
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+            // Scale context to match device pixel ratio
+            ctx.scale(dpr, dpr);
+
+            // Enable high-quality image rendering
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            console.log(`📐 Canvas: ${canvas.width}x${canvas.height} (DPR: ${dpr})`);
+
+            // Redraw current frame after resize
+            if (images[currentFrame] && images[currentFrame].complete) {
+                drawFrame(currentFrame);
+            }
+        }
+
+        // Object-fit: cover implementation with HIGH DPI support
+        // Image starts from mid-header (~42px) so head + bottom both visible
+        const navOffset = 42;
+
+        function drawFrame(frameIndex) {
+            if (!ctx || !images[frameIndex] || !images[frameIndex].complete) return;
+
+            const img = images[frameIndex];
+            const dpr = window.devicePixelRatio || 1;
+
+            // Visible area starts from mid-nav to bottom
+            const displayWidth = window.innerWidth;
+            const displayHeight = window.innerHeight;
+            const visibleHeight = displayHeight - navOffset;
+
+            const canvasAspect = displayWidth / visibleHeight;
+            const imgAspect = img.width / img.height;
+
+            let drawWidth, drawHeight, offsetX, offsetY;
+
+            // Object-fit: cover for the visible area
+            if (imgAspect > canvasAspect) {
+                drawHeight = visibleHeight;
+                drawWidth = drawHeight * imgAspect;
+                offsetX = (displayWidth - drawWidth) / 2;
+                offsetY = navOffset;
+            } else {
+                drawWidth = displayWidth;
+                drawHeight = drawWidth / imgAspect;
+                offsetX = 0;
+                offsetY = navOffset + (visibleHeight - drawHeight) / 2;
+            }
+
+            // Clear canvas (using actual canvas dimensions)
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw image shifted down so it starts from mid-header
+            ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        }
+
+        // Preload all images
+        function preloadImages() {
+            if (!canvas) return;
+
+            for (let i = 0; i < frameCount; i++) {
+                const img = new Image();
+                const frameNumber = String(i).padStart(3, '0');
+                // Delay alternates: every 3rd frame (starting from 1) has 0.066s, others have 0.067s
+                const delay = ((i + 2) % 3 === 0) ? '0.066s' : '0.067s';
+                img.src = `${frameFolder}frame_${frameNumber}_delay-${delay}.png`;
+
+                img.onload = () => {
+                    imagesLoaded++;
+                    const progress = (imagesLoaded / frameCount) * 100;
+
+                    // Update loader UI
+                    if (loaderProgress) loaderProgress.style.width = progress + '%';
+                    if (loaderPercent) loaderPercent.textContent = Math.round(progress) + '%';
+
+                    // When all images loaded
+                    if (imagesLoaded === frameCount) {
+                        console.log(`✅ All ${frameCount} frames loaded successfully!`);
+                        setTimeout(() => {
+                            if (loader) loader.classList.add('hidden');
+                            // Draw first frame
+                            drawFrame(0);
+                            console.log('🎨 First frame rendered - Start scrolling!');
+                        }, 500);
+                    }
+                };
+
+                img.onerror = () => {
+                    console.error(`❌ Failed to load: ${img.src}`);
+                    imagesLoaded++;
+                };
+
+                images.push(img);
+            }
+        }
+
+        // Calculate target frame and layer visibility based on scroll position
+        let lastLoggedFrame = -1;
+        function updateFrame() {
+            if (!heroSection) return;
+
+            const rect = heroSection.getBoundingClientRect();
+            const sectionHeight = heroSection.offsetHeight;
+            const scrollProgress = -rect.top / (sectionHeight - window.innerHeight);
+
+            // Clamp scroll progress between 0 and 1
+            const clampedProgress = Math.max(0, Math.min(1, scrollProgress));
+
+            // Map to frame index
+            targetFrame = Math.floor(clampedProgress * (frameCount - 1));
+            targetFrame = Math.max(0, Math.min(frameCount - 1, targetFrame));
+
+            // Hide scroll indicator after initial scroll
+            if (scrollIndicator && clampedProgress > 0.05) {
+                scrollIndicator.classList.add('hidden');
+            } else if (scrollIndicator && clampedProgress <= 0.05) {
+                scrollIndicator.classList.remove('hidden');
+            }
+
+            // Layer 1: Intro (6% - 30%) - appears right after scroll indicator hides
+            if (layerIntro) {
+                if (clampedProgress >= 0.06 && clampedProgress < 0.30) {
+                    layerIntro.classList.add('visible');
+                } else {
+                    layerIntro.classList.remove('visible');
+                }
+            }
+
+            // Layer 2: About (35% - 60%) - CLEAR SEPARATION
+            if (layerAbout) {
+                if (clampedProgress >= 0.35 && clampedProgress < 0.60) {
+                    layerAbout.classList.add('visible');
+                } else {
+                    layerAbout.classList.remove('visible');
+                }
+            }
+
+            // Layer 3: CTA (82% - 100%) - delayed to let image breathe
+            if (layerCta) {
+                if (clampedProgress >= 0.82) {
+                    layerCta.classList.add('visible');
+                } else {
+                    layerCta.classList.remove('visible');
+                }
+            }
+
+            // Debug logging (throttled)
+            if (Math.abs(targetFrame - lastLoggedFrame) > 10) {
+                console.log(`📜 Scroll: ${Math.round(clampedProgress * 100)}% → Frame ${targetFrame}`);
+                lastLoggedFrame = targetFrame;
+            }
+        }
+
+        // Smooth animation loop with lerp
+        function animate() {
+            // Smooth interpolation (lerp) for buttery animation
+            currentFrame += (targetFrame - currentFrame) * 0.1;
+
+            // Round to nearest integer for frame index
+            const frameToRender = Math.round(currentFrame);
+
+            // Only redraw if frame changed
+            if (frameToRender !== Math.round(currentFrame - (targetFrame - currentFrame) * 0.1)) {
+                drawFrame(frameToRender);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Scroll event listener with throttling for performance
+        let scrollTimeout;
+        function handleScroll() {
+            updateFrame();
+
+            // Optional: Clear timeout for smoother updates
+            if (scrollTimeout) {
+                window.cancelAnimationFrame(scrollTimeout);
+            }
+            scrollTimeout = window.requestAnimationFrame(updateFrame);
+        }
+
+        // Initialize
+        if (canvas && ctx) {
+            console.log('🎬 Canvas sequence initialized');
+            console.log(`📦 Loading ${frameCount} frames from ${frameFolder}`);
+
+            // Set initial canvas size
+            resizeCanvas();
+
+            // Preload images
+            preloadImages();
+
+            // Listen for scroll
+            window.addEventListener('scroll', handleScroll, { passive: true });
+
+            // Listen for resize
+            window.addEventListener('resize', resizeCanvas);
+
+            // Start animation loop
+            animate();
+        } else {
+            console.error('❌ Canvas element not found or context not available');
+        }
+
+        // ========================================
+        // EXPERIENCE PROGRESSIVE ANIMATIONS
+        // ========================================
+
+        // Intersection Observer for scroll-triggered animations
+        const experienceObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '-50px'
+        });
+
+        // Observe all experience items
+        const experienceItems = document.querySelectorAll('.experience-item');
+        experienceItems.forEach((item, index) => {
+            // Add staggered delay based on index
+            const baseDelay = index * 0.2;
+            item.style.transitionDelay = `${baseDelay}s`;
+
+            // Observe for scroll animation
+            experienceObserver.observe(item);
+        });
+
+        // Parallax effect for experience items on scroll
+        let experienceTicking = false;
+
+        function updateExperienceParallax() {
+            experienceItems.forEach((item, index) => {
+                if (item.classList.contains('in-view')) {
+                    const rect = item.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+
+                    // Calculate parallax offset
+                    if (rect.top < windowHeight && rect.bottom > 0) {
+                        const progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+                        const offset = progress * 30 - 15; // -15px to +15px range
+
+                        // Apply subtle parallax transform
+                        const content = item.querySelector('.experience-content');
+                        if (content) {
+                            content.style.transform = `translateY(${offset}px)`;
+                        }
+                    }
+                }
+            });
+
+            experienceTicking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!experienceTicking) {
+                requestAnimationFrame(updateExperienceParallax);
+                experienceTicking = true;
+            }
+        }, { passive: true });
+
+        // Tag activation animation - green stroke activates one by one
+        const tagObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const tags = entry.target.querySelectorAll('.experience-tags .tag');
+                    tags.forEach((tag, index) => {
+                        setTimeout(() => {
+                            tag.classList.add('tag-active');
+                        }, 800 + (index * 300));
+                    });
+                }
+            });
+        }, {
+            threshold: 0.3,
+            rootMargin: '-30px'
+        });
+
+        experienceItems.forEach(item => {
+            tagObserver.observe(item);
+        });
+
+        // Hover effect for timeline items
+        experienceItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                if (item.classList.contains('in-view')) {
+                    item.style.transform = 'translateX(10px)';
+                }
+            });
+
+            item.addEventListener('mouseleave', () => {
+                if (item.classList.contains('in-view')) {
+                    item.style.transform = 'translateX(0)';
+                }
+            });
+        });
+
+        // Dynamic timeline line growth based on scroll
+        const timelineLine = document.getElementById('timelineLine');
+        const experienceSection = document.querySelector('.experience-section');
+
+        function updateTimelineProgress() {
+            if (!experienceSection || !timelineLine) return;
+
+            const rect = experienceSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                const sectionProgress = Math.max(0, Math.min(1,
+                    (windowHeight - rect.top) / (rect.height + windowHeight)
+                ));
+
+                timelineLine.style.transform = `scaleY(${sectionProgress})`;
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(updateTimelineProgress);
+        }, { passive: true });
+
+        // Initial check
+        updateTimelineProgress();
+
+        // ========================================
+        // AWWWARDS-LEVEL FEATURES
+        // ========================================
+
+        // 1. LENIS SMOOTH SCROLL
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true,
+            smoothTouch: false,
+            touchMultiplier: 2
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        // Connect GSAP with Lenis
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // 2. SCROLL PROGRESS INDICATOR
+        const scrollProgress = document.getElementById('scrollProgress');
+
+        function updateScrollProgress() {
+            const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollCurrent = window.scrollY;
+            const progress = (scrollCurrent / scrollTotal) * 100;
+
+            if (scrollProgress) {
+                scrollProgress.style.width = progress + '%';
+            }
+        }
+
+        lenis.on('scroll', updateScrollProgress);
+
+        // 3. SPLIT TEXT REVEAL ANIMATIONS
+        const splitTextElements = document.querySelectorAll('.hero-title, .section-title, .experience-title, .company-name');
+
+        splitTextElements.forEach((element) => {
+            if (element && typeof SplitType !== 'undefined') {
+                const split = new SplitType(element, { types: 'chars' });
+
+                gsap.from(split.chars, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 80%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 0,
+                    y: 100,
+                    rotateX: -90,
+                    stagger: 0.02,
+                    duration: 0.8,
+                    ease: 'power4.out'
+                });
+            }
+        });
+
+        // 4. ANIMATED NUMBER COUNTERS
+        const statNumbers = document.querySelectorAll('.stat-mini-number, .stat-number');
+
+        statNumbers.forEach((stat) => {
+            const text = stat.textContent;
+            const hasPlus = text.includes('+');
+            const hasPercent = text.includes('%');
+            const numericValue = parseFloat(text.replace(/[^\d.]/g, ''));
+
+            if (!isNaN(numericValue)) {
+                stat.textContent = '0';
+
+                ScrollTrigger.create({
+                    trigger: stat,
+                    start: 'top 80%',
+                    onEnter: () => {
+                        gsap.to(stat, {
+                            textContent: numericValue,
+                            duration: 2,
+                            ease: 'power2.out',
+                            snap: { textContent: 0.1 },
+                            onUpdate: function() {
+                                let value = this.targets()[0].textContent;
+                                if (hasPercent) {
+                                    stat.textContent = Math.round(value) + '%';
+                                } else if (hasPlus) {
+                                    stat.textContent = value + '+';
+                                } else {
+                                    stat.textContent = value;
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        });
+
+        // 5. STAGGER ANIMATIONS ON CARDS
+        const projectCards = document.querySelectorAll('.project-card');
+
+        if (projectCards.length > 0) {
+            gsap.from(projectCards, {
+                scrollTrigger: {
+                    trigger: '.projects-grid',
+                    start: 'top 70%'
+                },
+                opacity: 0,
+                y: 80,
+                scale: 0.9,
+                stagger: 0.15,
+                duration: 1,
+                ease: 'power3.out'
+            });
+        }
+
+        // 6. MAGNETIC CURSOR ENHANCEMENT
+        const magneticElements = document.querySelectorAll('.btn, .nav-link, .brand-logo, .project-card');
+
+        magneticElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if (cursor) cursor.classList.add('magnetic');
+            });
+
+            el.addEventListener('mouseleave', () => {
+                if (cursor) {
+                    cursor.classList.remove('magnetic');
+                    gsap.to(cursor, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.3
+                    });
+                }
+            });
+
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                if (cursor) {
+                    gsap.to(cursor, {
+                        x: x * 0.3,
+                        y: y * 0.3,
+                        duration: 0.3,
+                        ease: 'power2.out'
+                    });
+                }
+            });
+        });
+
+        // 7. ENHANCED PROJECT HOVER EFFECTS
+        projectCards.forEach(card => {
+            const image = card.querySelector('.project-image');
+
+            card.addEventListener('mouseenter', () => {
+                if (image) {
+                    gsap.to(image, {
+                        scale: 1.1,
+                        duration: 0.6,
+                        ease: 'power2.out'
+                    });
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (image) {
+                    gsap.to(image, {
+                        scale: 1,
+                        duration: 0.6,
+                        ease: 'power2.out'
+                    });
+                }
+            });
+        });
+
+        // 8. PARALLAX SCROLL EFFECTS ON IMAGES
+        const parallaxImages = document.querySelectorAll('.project-image');
+
+        parallaxImages.forEach(img => {
+            gsap.to(img, {
+                yPercent: 20,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: img.closest('.project-card'),
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+        // 9. TEXT REVEAL ON SCROLL
+        const descriptions = document.querySelectorAll('.experience-description, .resume-text, p');
+
+        descriptions.forEach(desc => {
+            gsap.from(desc, {
+                scrollTrigger: {
+                    trigger: desc,
+                    start: 'top 85%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                ease: 'power2.out'
+            });
+        });
+
+        console.log('🎨 Awwwards-level features initialized!');
+        console.log('✅ Lenis Smooth Scroll');
+        console.log('✅ Split Text Animations');
+        console.log('✅ Animated Counters');
+        console.log('✅ Magnetic Cursor');
+        console.log('✅ Scroll Progress');
+        console.log('✅ Stagger Animations');
+        console.log('✅ Parallax Effects');
+
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburger && mobileMenu) {
+            const navEl = document.querySelector('nav');
+
+            function toggleMenu() {
+                const isOpen = mobileMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+                if (navEl) {
+                    navEl.style.background = isOpen ? 'transparent' : '';
+                    navEl.style.borderBottom = isOpen ? 'none' : '';
+                    navEl.style.backdropFilter = isOpen ? 'none' : '';
+                }
+            }
+
+            function closeMenu() {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                if (navEl) {
+                    navEl.style.background = '';
+                    navEl.style.borderBottom = '';
+                    navEl.style.backdropFilter = '';
+                }
+            }
+
+            hamburger.addEventListener('click', toggleMenu);
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        }
+
+    </script>
+</body>
+</html>
